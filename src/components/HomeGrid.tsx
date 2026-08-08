@@ -1,7 +1,7 @@
 "use client";
 
+import { Suspense, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
-import { useMemo } from "react";
 import KeyboardCard from "./KeyboardCard";
 import FilterChips from "./FilterChips";
 import type { Keyboard } from "@/lib/types";
@@ -9,6 +9,14 @@ import type { Keyboard } from "@/lib/types";
 type Props = { keyboards: Keyboard[] };
 
 export default function HomeGrid({ keyboards }: Props) {
+  return (
+    <Suspense fallback={<p className="text-muted">Loading…</p>}>
+      <HomeGridInner keyboards={keyboards} />
+    </Suspense>
+  );
+}
+
+function HomeGridInner({ keyboards }: Props) {
   const params = useSearchParams();
 
   const filtered = useMemo(() => {

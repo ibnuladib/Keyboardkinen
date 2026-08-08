@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 const CHIP_GROUPS: { name: string; param: string; options: string[] }[] = [
@@ -10,6 +11,14 @@ const CHIP_GROUPS: { name: string; param: string; options: string[] }[] = [
 ];
 
 export default function FilterChips() {
+  return (
+    <Suspense fallback={<div className="mb-6 h-9" />}>
+      <FilterChipsInner />
+    </Suspense>
+  );
+}
+
+function FilterChipsInner() {
   const router = useRouter();
   const params = useSearchParams();
 
