@@ -1,80 +1,56 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { getAllVendors, getVendorBySlug, getKeyboardsByVendor } from "@/lib/data";
-import type { Metadata } from "next";
 
 export function generateStaticParams() {
   return getAllVendors().map((v) => ({ slug: v.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
-  const v = getVendorBySlug(slug);
-  return { title: v ? `${v.name} — Keyboard BD` : "Keyboard BD" };
-}
+const FIELD_LABELS: Array<[keyof import("@/lib/types").Vendor, string]> = [
+  ["address", "Address"],
+  ["contact", "Contact"],
+  ["facebook", "Facebook"],
+  ["website", "Website"],
+  ["social", "Social"],
+  ["distributorBrand", "Distributor of"],
+];
+
+const LinkRow = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className="text-ink underline">
+    {children}
+  </a>
+);
 
 export default async function VendorPage({
   params,
 }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const v = getVendorBySlug(slug);
-  if (!v) notFound();
+  if (!v) return null;
 
   const keyboards = getKeyboardsByVendor(v.name);
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-10">
       <Link href="/" className="text-sm text-muted hover:text-ink">← All keyboards</Link>
-
       <h1 className="mt-6 text-3xl font-semibold tracking-tight text-ink">{v.name}</h1>
 
       <dl className="mt-6 grid gap-y-3 text-sm sm:grid-cols-[10rem_1fr]">
-        {v.address && (
-          <>
-            <dt className="text-muted">Address</dt>
-            <dd className="text-ink">{v.address}</dd>
-          </>
-        )}
-        {v.contact && (
-          <>
-            <dt className="text-muted">Contact</dt>
-            <dd className="text-ink">{v.contact}</dd>
-          </>
-        )}
-        {v.facebook && (
-          <>
-            <dt className="text-muted">Facebook</dt>
-            <dd>
-              <a href={v.facebook} target="_blank" rel="noopener noreferrer" className="text-ink underline">
-                {v.facebook}
-              </a>
-            </dd>
-          </>
-        )}
-        {v.website && (
-          <>
-            <dt className="text-muted">Website</dt>
-            <dd>
-              <a href={v.website} target="_blank" rel="noopener noreferrer" className="text-ink underline">
-                {v.website}
-              </a>
-            </dd>
-          </>
-        )}
-        {v.social && (
-          <>
-            <dt className="text-muted">Social</dt>
-            <dd className="text-ink">{v.social}</dd>
-          </>
-        )}
-        {v.distributorBrand && (
-          <>
-            <dt className="text-muted">Distributor of</dt>
-            <dd className="text-ink">{v.distributorBrand}</dd>
-          </>
-        )}
+        {FIELD_LABELS.map(([key, label]) => {
+          const value = v[key];
+          if (!value) return null;
+          return (
+            <div key={key} className="contents">
+              <dt className="text-muted">{label}</dt>
+              <dd className="text-ink">
+                {key === "facebook" || key === "website" ? (
+                  <LinkRow href={value as string}>{value}</LinkRow>
+                ) : (
+                  value
+                )}
+              </dd>
+            </div>
+          );
+        })}
       </dl>
 
       {v.remarks && (

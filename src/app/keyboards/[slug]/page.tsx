@@ -1,19 +1,9 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { getAllKeyboards, getKeyboardBySlug } from "@/lib/data";
 import SpecTable from "@/components/SpecTable";
-import type { Metadata } from "next";
 
 export function generateStaticParams() {
   return getAllKeyboards().map((k) => ({ slug: k.slug }));
-}
-
-export async function generateMetadata({
-  params,
-}: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
-  const k = getKeyboardBySlug(slug);
-  return { title: k ? `${k.name} — Keyboard BD` : "Keyboard BD" };
 }
 
 export default async function KeyboardPage({
@@ -21,7 +11,7 @@ export default async function KeyboardPage({
 }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const k = getKeyboardBySlug(slug);
-  if (!k) notFound();
+  if (!k) return null;
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-10">
@@ -30,7 +20,6 @@ export default async function KeyboardPage({
       <div className="mt-6 grid gap-8 md:grid-cols-2">
         <div className="aspect-square overflow-hidden rounded-lg border border-line bg-white">
           {k.imageUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={k.imageUrl} alt={k.name} className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full items-center justify-center text-muted">

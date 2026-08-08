@@ -6,7 +6,7 @@ export type VendorRef = {
 export type Keyboard = {
   slug: string;
   name: string;
-  type: "Mechanical" | "HE" | string;
+  type: string;
   size: string;
   case: string | null;
   colorway: string | null;
