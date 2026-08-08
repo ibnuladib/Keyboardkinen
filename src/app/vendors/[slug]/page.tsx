@@ -6,19 +6,13 @@ export function generateStaticParams() {
 }
 
 const FIELD_LABELS: Array<[keyof import("@/lib/types").Vendor, string]> = [
-  ["address", "Address"],
-  ["contact", "Contact"],
-  ["facebook", "Facebook"],
-  ["website", "Website"],
-  ["social", "Social"],
-  ["distributorBrand", "Distributor of"],
+  ["address", "addr"],
+  ["contact", "contact"],
+  ["facebook", "facebook"],
+  ["website", "website"],
+  ["social", "social"],
+  ["distributorBrand", "brands"],
 ];
-
-const LinkRow = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" className="text-ink underline">
-    {children}
-  </a>
-);
 
 export default async function VendorPage({
   params,
@@ -30,53 +24,87 @@ export default async function VendorPage({
   const keyboards = getKeyboardsByVendor(v.name);
 
   return (
-    <main className="mx-auto max-w-5xl px-6 py-10">
-      <Link href="/" className="text-sm text-muted hover:text-ink">← All keyboards</Link>
-      <h1 className="mt-6 text-3xl font-semibold tracking-tight text-ink">{v.name}</h1>
+    <div className="mx-auto max-w-[900px] px-5 py-4">
+      <Link href="/" className="font-mono text-[10px] tracking-widish text-mute hover:text-forest">
+        ← /catalog
+      </Link>
 
-      <dl className="mt-6 grid gap-y-3 text-sm sm:grid-cols-[10rem_1fr]">
-        {FIELD_LABELS.map(([key, label]) => {
-          const value = v[key];
-          if (!value) return null;
-          return (
-            <div key={key} className="contents">
-              <dt className="text-muted">{label}</dt>
-              <dd className="text-ink">
-                {key === "facebook" || key === "website" ? (
-                  <LinkRow href={value as string}>{value}</LinkRow>
-                ) : (
-                  value
-                )}
-              </dd>
-            </div>
-          );
-        })}
-      </dl>
+      <header className="mt-2 border-t border-forest pt-3">
+        <div className="flex items-baseline justify-between gap-2">
+          <h1 className="font-slab text-[24px] font-bold leading-tight text-ink">
+            {v.name}
+          </h1>
+          <span className="tabular font-mono text-[10px] tracking-widish text-mute">
+            inv={keyboards.length}
+          </span>
+        </div>
+      </header>
+
+      <section className="mt-3 border border-rule bg-bg">
+        <div className="border-b border-rule px-2 py-1 font-mono text-[10px] tracking-widish text-mute">
+          <span className="text-forest">[META]</span>
+        </div>
+        <dl className="font-mono text-[12px]">
+          {FIELD_LABELS.map(([key, label]) => {
+            const value = v[key];
+            if (!value) return null;
+            return (
+              <div key={key} className="flex border-b border-rule last:border-b-0">
+                <dt className="w-28 shrink-0 border-r border-rule bg-rule/30 px-2 py-1 tracking-widish text-mute">
+                  {label}
+                </dt>
+                <dd className="px-2 py-1 text-ink">
+                  {key === "facebook" || key === "website" ? (
+                    <a href={value as string} target="_blank" rel="noopener noreferrer" className="border-b border-forest pb-px text-forest hover:border-ink hover:text-ink">
+                      {value}
+                    </a>
+                  ) : (
+                    value
+                  )}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </section>
 
       {v.remarks && (
-        <p className="mt-6 max-w-2xl text-sm leading-relaxed text-ink">{v.remarks}</p>
+        <blockquote className="mt-3 border-l border-rust pl-3 font-sans text-[12px] italic text-mute">
+          {v.remarks}
+        </blockquote>
       )}
 
-      <section className="mt-10">
-        <h2 className="mb-4 text-lg font-medium text-ink">
-          Keyboards sold by {v.name} ({keyboards.length})
-        </h2>
-        <ul className="divide-y divide-line rounded-lg border border-line bg-white">
-          {keyboards.length === 0 && (
-            <li className="px-4 py-3 text-sm text-muted">No keyboards listed.</li>
-          )}
-          {keyboards.map((k) => (
-            <li key={k.slug} className="flex items-center justify-between px-4 py-3">
-              <Link href={`/keyboards/${k.slug}`} className="text-ink hover:underline">
-                {k.name}
-              </Link>
-              <span className="text-sm text-muted">
-                {k.price !== null ? `৳${k.price.toLocaleString()}` : "—"}
-              </span>
-            </li>
-          ))}
-        </ul>
+      <section className="mt-4">
+        <div className="mb-1.5 flex items-baseline justify-between border-t border-forest pt-1.5">
+          <span className="font-mono text-[10px] tracking-widish text-ink">
+            <span className="text-forest">[INVENTORY]</span>
+          </span>
+          <span className="tabular font-mono text-[10px] tracking-widish text-mute">
+            {keyboards.length} boards
+          </span>
+        </div>
+        {keyboards.length === 0 ? (
+          <div className="border border-dashed border-rule p-3 text-center">
+            <span className="font-mono text-[11px] tracking-widish text-mute">// no_keyboards</span>
+          </div>
+        ) : (
+          <div className="border border-rule bg-bg">
+            <ul className="font-mono text-[12px]">
+              {keyboards.map((k) => (
+                <li key={k.slug} className="flex items-baseline justify-between gap-2 border-b border-rule px-2 py-1 last:border-b-0 hover:bg-rule/40">
+                  <Link href={`/keyboards/${k.slug}`} className="text-ink hover:text-forest">
+                    <span className="mr-1.5 text-forest">[{k.tier ?? "—"}]</span>
+                    {k.name}
+                  </Link>
+                  <span className="tabular text-ink">
+                    {k.price !== null ? `৳${k.price.toLocaleString()}` : "—"}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
-    </main>
+    </div>
   );
 }

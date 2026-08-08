@@ -1,15 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&family=Geist:wght@400;500;700&family=Roboto+Slab:wght@700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: light;
+@layer base {
+  html {
+    font-feature-settings: "tnum" 1, "calt" 0, "ss01" 1;
+    color-scheme: light;
+  }
+  body {
+    background-color: #ece8e0;
+    color: #1a2620;
+    font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  ::selection {
+    background: #4a6e54;
+    color: #ece8e0;
+  }
 }
 
-html, body {
-  background: #fafafa;
-  color: #0f0f0f;
-  font-family: ui-sans-serif, system-ui, sans-serif;
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .top-rule {
+    border-top: 1px solid #4a6e54;
+  }
 }
-
-* { box-sizing: border-box; }

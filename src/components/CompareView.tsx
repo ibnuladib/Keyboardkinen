@@ -10,7 +10,7 @@ type Side = "a" | "b";
 
 export default function CompareView({ keyboards }: { keyboards: Keyboard[] }) {
   return (
-    <Suspense fallback={<p className="text-muted">Loading…</p>}>
+    <Suspense fallback={<p className="font-mono text-[11px] tracking-widish text-mute">loading //</p>}>
       <CompareViewInner keyboards={keyboards} />
     </Suspense>
   );
@@ -35,30 +35,31 @@ function CompareViewInner({ keyboards }: { keyboards: Keyboard[] }) {
 
   return (
     <>
-      <div className="mb-6 grid gap-4 sm:grid-cols-2">
+      <div className="mb-3 grid gap-2 md:grid-cols-2">
         {(Object.keys(sides) as Side[]).map((side) => {
           const query = queries[side];
           const results = searchKeyboards(query, keyboards, 5);
           const current = sides[side];
           return (
-            <div key={side}>
-              <label className="mb-1 block text-xs uppercase tracking-wide text-muted">
-                Keyboard {side.toUpperCase()} {current && `· ${current.name}`}
+            <div key={side} className="border border-rule bg-bg p-2">
+              <label className="mb-1 block font-mono text-[10px] tracking-widish text-mute">
+                <span className="text-forest">[{side.toUpperCase()}]</span>{" "}
+                {current ? current.name : "// empty"}
               </label>
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQueries((q) => ({ ...q, [side]: e.target.value }))}
-                placeholder="Search…"
-                className="w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-ink"
+                placeholder="// search"
+                className="w-full border-b border-rule bg-transparent px-1 py-1 font-mono text-[11px] text-ink placeholder:text-mute focus:border-forest focus:outline-none"
               />
               {query && results.length > 0 && (
-                <ul className="mt-1 rounded-md border border-line bg-white shadow-sm">
+                <ul className="mt-1 border border-rule bg-bg">
                   {results.map((k) => (
                     <li key={k.slug}>
                       <button
                         onClick={() => pick(side, k.slug)}
-                        className="block w-full px-3 py-1.5 text-left text-sm text-ink hover:bg-bg"
+                        className="block w-full px-2 py-1 text-left font-mono text-[11px] text-ink hover:bg-rule"
                       >
                         {k.name}
                       </button>
@@ -70,7 +71,7 @@ function CompareViewInner({ keyboards }: { keyboards: Keyboard[] }) {
           );
         })}
       </div>
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-3 md:grid-cols-2">
         <ComparePanel keyboard={sides.a} other={sides.b} />
         <ComparePanel keyboard={sides.b} other={sides.a} />
       </div>

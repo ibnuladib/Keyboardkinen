@@ -10,62 +10,66 @@ export default function ComparePanel({
 }) {
   if (!keyboard) {
     return (
-      <div className="rounded-lg border border-dashed border-line p-8 text-center text-muted">
-        Pick a keyboard
+      <div className="flex aspect-[4/3] items-center justify-center border border-dashed border-rule bg-bg/60">
+        <span className="font-mono text-[11px] tracking-widish text-mute">// pick a board</span>
       </div>
     );
   }
 
-  return (
-    <div className="rounded-lg border border-line bg-white p-5">
-      <Link href={`/keyboards/${keyboard.slug}`} className="block">
-        {keyboard.imageUrl ? (
-          <img
-            src={keyboard.imageUrl}
-            alt={keyboard.name}
-            className="aspect-square w-full rounded-md object-cover"
-          />
-        ) : (
-          <div className="flex aspect-square items-center justify-center rounded-md bg-line text-muted">
-            Image unavailable
-          </div>
-        )}
-        <h2 className="mt-3 text-lg font-semibold text-ink">{keyboard.name}</h2>
-      </Link>
-      {keyboard.price !== null && (
-        <p className="mt-1 text-sm font-medium text-ink">৳{keyboard.price.toLocaleString()}</p>
-      )}
+  const diff = (a: unknown, b: unknown) =>
+    other && (a ?? "") !== (b ?? "") ? "text-rust font-bold" : "text-ink";
 
-      <table className="mt-4 w-full text-sm">
+  return (
+    <div className="border border-rule bg-bg">
+      <div className="flex items-baseline justify-between border-b border-rule px-2 py-1 font-mono text-[10px] tracking-widish text-mute">
+        <span><span className="text-forest">[{keyboard.tier ?? "—"}]</span> {keyboard.slug}</span>
+        <span>{keyboard.size ?? "—"} · {keyboard.type ?? "—"}</span>
+      </div>
+      <Link href={`/keyboards/${keyboard.slug}`} className="block">
+        <div className="aspect-[4/3] w-full overflow-hidden border-b border-rule bg-rule/30">
+          {keyboard.imageUrl ? (
+            <img src={keyboard.imageUrl} alt={keyboard.name} className="h-full w-full object-cover" />
+          ) : (
+            <div className="flex h-full items-center justify-center font-mono text-[10px] tracking-widish text-mute">
+              no_img
+            </div>
+          )}
+        </div>
+        <div className="border-b border-rule px-2 py-1.5">
+          <h2 className="font-sans text-[13px] font-bold leading-tight text-ink hover:text-forest">
+            {keyboard.name}
+          </h2>
+          {keyboard.price !== null && (
+            <div className="mt-0.5 tabular font-mono text-[13px] font-bold text-ink">
+              ৳{keyboard.price.toLocaleString()}
+            </div>
+          )}
+        </div>
+      </Link>
+
+      <table className="w-full font-mono text-[11px]">
         <tbody>
-          <tr className={(keyboard.type ?? '') !== (other?.type ?? '') ? "bg-yellow-50" : ""}>
-            <th className="py-1 pr-3 text-left font-normal text-muted">Type</th>
-            <td className="text-ink">{keyboard.type ?? "—"}</td>
-          </tr>
-          <tr className={(keyboard.size ?? '') !== (other?.size ?? '') ? "bg-yellow-50" : ""}>
-            <th className="py-1 pr-3 text-left font-normal text-muted">Size</th>
-            <td className="text-ink">{keyboard.size ?? "—"}</td>
-          </tr>
-          <tr className={(keyboard.case ?? '') !== (other?.case ?? '') ? "bg-yellow-50" : ""}>
-            <th className="py-1 pr-3 text-left font-normal text-muted">Case</th>
-            <td className="text-ink">{keyboard.case ?? "—"}</td>
-          </tr>
-          <tr className={(keyboard.mounting ?? '') !== (other?.mounting ?? '') ? "bg-yellow-50" : ""}>
-            <th className="py-1 pr-3 text-left font-normal text-muted">Mounting</th>
-            <td className="text-ink">{keyboard.mounting ?? "—"}</td>
-          </tr>
-          <tr className={keyboard.pollingHz !== (other?.pollingHz ?? null) ? "bg-yellow-50" : ""}>
-            <th className="py-1 pr-3 text-left font-normal text-muted">Polling</th>
-            <td className="text-ink">{keyboard.pollingHz !== null ? `${keyboard.pollingHz} Hz` : "—"}</td>
-          </tr>
-          <tr className={keyboard.batteryMah !== (other?.batteryMah ?? null) ? "bg-yellow-50" : ""}>
-            <th className="py-1 pr-3 text-left font-normal text-muted">Battery</th>
-            <td className="text-ink">{keyboard.batteryMah !== null ? `${keyboard.batteryMah.toLocaleString()} mAh` : "—"}</td>
-          </tr>
-          <tr className={(keyboard.tier ?? '') !== (other?.tier ?? '') ? "bg-yellow-50" : ""}>
-            <th className="py-1 pr-3 text-left font-normal text-muted">Tier</th>
-            <td className="text-ink">{keyboard.tier ?? "—"}</td>
-          </tr>
+          {(
+            [
+              ["type", keyboard.type],
+              ["size", keyboard.size],
+              ["case", keyboard.case],
+              ["mounting", keyboard.mounting],
+              ["polling_hz", keyboard.pollingHz !== null ? `${keyboard.pollingHz}` : null],
+              ["battery_mah", keyboard.batteryMah !== null ? `${keyboard.batteryMah.toLocaleString()}` : null],
+              ["tier", keyboard.tier],
+            ] as const
+          ).map(([label, val], i) => (
+            <tr key={label} className="border-b border-rule last:border-b-0">
+              <td className="w-28 bg-rule/30 px-2 py-1 tracking-widish text-mute">{label}</td>
+              <td className={`px-2 py-1 ${diff(val, other?.[label === "polling_hz" ? "pollingHz" : label === "battery_mah" ? "batteryMah" : (label as keyof Keyboard)])}`}>
+                {val ?? "—"}
+              </td>
+              <td className="w-8 px-2 py-1 text-right tabular text-[9px] text-mute">
+                {String(i + 1).padStart(2, "0")}
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>

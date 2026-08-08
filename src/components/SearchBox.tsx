@@ -10,7 +10,7 @@ type Props = {
   placeholder?: string;
 };
 
-export default function SearchBox({ keyboards, placeholder = "Search keyboards…" }: Props) {
+export default function SearchBox({ keyboards, placeholder = "// search" }: Props) {
   const [q, setQ] = useState("");
   const results = searchKeyboards(q, keyboards);
   const open = q.length > 0;
@@ -22,19 +22,19 @@ export default function SearchBox({ keyboards, placeholder = "Search keyboards�
         value={q}
         placeholder={placeholder}
         onChange={(e) => setQ(e.target.value)}
-        className="w-72 rounded-md border border-line bg-white px-3 py-1.5 text-sm text-ink outline-none focus:border-ink"
+        className="w-full border-b border-rule bg-transparent px-1 py-1 font-mono text-[11px] text-ink placeholder:text-mute focus:border-forest focus:outline-none"
       />
       {open && results.length > 0 && (
-        <ul className="absolute z-10 mt-1 max-h-80 w-72 overflow-auto rounded-md border border-line bg-white shadow-lg">
+        <ul className="absolute left-0 right-0 top-full z-30 mt-1 max-h-72 overflow-auto border border-rule bg-bg">
           {results.map((k) => (
             <li key={k.slug}>
               <Link
                 href={`/keyboards/${k.slug}`}
-                className="flex items-center justify-between px-3 py-2 text-sm text-ink hover:bg-bg"
+                className="flex items-baseline justify-between gap-2 px-2 py-1 font-mono text-[11px] text-ink hover:bg-rule"
               >
                 <span>{k.name}</span>
                 {k.price !== null && (
-                  <span className="text-muted">৳{k.price.toLocaleString()}</span>
+                  <span className="tabular text-mute">৳{k.price.toLocaleString()}</span>
                 )}
               </Link>
             </li>

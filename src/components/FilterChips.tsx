@@ -5,15 +5,15 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { parseList } from "@/lib/search";
 
 const CHIP_GROUPS: { name: string; param: string; options: string[] }[] = [
-  { name: "Tier", param: "tier", options: ["S", "A", "B", "C"] },
-  { name: "Type", param: "type", options: ["Mechanical", "HE"] },
-  { name: "Size", param: "size", options: ["60%", "65%", "75%", "TKL", "Full Size"] },
-  { name: "Case", param: "case", options: ["Plastic", "Aluminum"] },
+  { name: "tier", param: "tier", options: ["S", "A", "B", "C"] },
+  { name: "type", param: "type", options: ["Mechanical", "HE"] },
+  { name: "size", param: "size", options: ["60%", "65%", "75%", "TKL", "Full Size"] },
+  { name: "case", param: "case", options: ["Plastic", "Aluminum"] },
 ];
 
 export default function FilterChips() {
   return (
-    <Suspense fallback={<div className="mb-6 h-9" />}>
+    <Suspense fallback={<div className="h-5" />}>
       <FilterChipsInner />
     </Suspense>
   );
@@ -35,30 +35,29 @@ function FilterChipsInner() {
   };
 
   return (
-    <div className="mb-6 flex flex-wrap gap-x-6 gap-y-3">
+    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[11px] tracking-widish">
+      <span className="text-mute">filter::</span>
       {CHIP_GROUPS.map((group) => {
         const active = parseList(params, group.param);
         return (
-          <div key={group.name} className="flex items-center gap-2">
-            <span className="text-xs uppercase tracking-wide text-muted">
-              {group.name}
-            </span>
+          <div key={group.name} className="flex items-baseline gap-1">
             {group.options.map((opt) => {
               const isActive = active.includes(opt);
               return (
                 <button
                   key={opt}
                   onClick={() => toggle(group.param, opt)}
-                  className={`rounded-full border px-3 py-1 text-xs ${
+                  className={`border px-1.5 py-px transition ${
                     isActive
-                      ? "border-ink bg-ink text-white"
-                      : "border-line text-ink hover:border-ink"
+                      ? "border-forest bg-forest text-bg"
+                      : "border-rule text-mute hover:border-forest hover:text-forest"
                   }`}
                 >
                   {opt}
                 </button>
               );
             })}
+            <span className="ml-1 text-rule">|</span>
           </div>
         );
       })}

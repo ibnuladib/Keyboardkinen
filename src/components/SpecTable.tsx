@@ -1,51 +1,57 @@
 import type { Keyboard } from "@/lib/types";
 
 const ROWS: Array<{ label: string; key: keyof Keyboard; format?: (k: Keyboard) => string }> = [
-  { label: "Type", key: "type" },
-  { label: "Size", key: "size" },
-  { label: "Case material", key: "case" },
-  { label: "Colorway", key: "colorway" },
-  { label: "Mounting", key: "mounting" },
-  { label: "Plate", key: "plate" },
-  { label: "Keycaps", key: "keycaps" },
+  { label: "type", key: "type" },
+  { label: "size", key: "size" },
+  { label: "case", key: "case" },
+  { label: "colorway", key: "colorway" },
+  { label: "mounting", key: "mounting" },
+  { label: "plate", key: "plate" },
+  { label: "keycaps", key: "keycaps" },
   {
-    label: "Tri-mode",
+    label: "tri_mode",
     key: "triMode",
-    format: (k) => (k.triMode === null ? "" : k.triMode ? "Yes" : "No"),
+    format: (k) => (k.triMode === null ? "" : k.triMode ? "yes" : "no"),
   },
-  { label: "Sound", key: "sound" },
-  { label: "Switch options", key: "switchOptions" },
-  { label: "Switch type", key: "switchType" },
-  { label: "Software", key: "software" },
+  { label: "sound", key: "sound" },
+  { label: "switch_opts", key: "switchOptions" },
+  { label: "switch_type", key: "switchType" },
+  { label: "software", key: "software" },
   {
-    label: "Polling rate",
+    label: "polling_hz",
     key: "pollingHz",
-    format: (k) => (k.pollingHz === null ? "" : `${k.pollingHz} Hz`),
+    format: (k) => (k.pollingHz === null ? "" : `${k.pollingHz}`),
   },
   {
-    label: "Battery",
+    label: "battery_mah",
     key: "batteryMah",
-    format: (k) => (k.batteryMah === null ? "" : `${k.batteryMah.toLocaleString()} mAh`),
+    format: (k) => (k.batteryMah === null ? "" : `${k.batteryMah.toLocaleString()}`),
   },
-  { label: "Other", key: "other" },
-  { label: "Comments", key: "comments" },
+  { label: "notes", key: "other" },
 ];
 
 export default function SpecTable({ keyboard }: { keyboard: Keyboard }) {
   return (
-    <table className="w-full text-sm">
-      <tbody>
-        {ROWS.map((row) => {
-          const v = row.format ? row.format(keyboard) : (keyboard[row.key] as string | null);
-          if (!v) return null;
-          return (
-            <tr key={row.label} className="border-b border-line last:border-b-0">
-              <th className="w-40 py-2 text-left font-normal text-muted">{row.label}</th>
-              <td className="py-2 text-ink">{v}</td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+    <div className="border border-rule bg-bg">
+      <table className="w-full font-mono text-[12px]">
+        <tbody>
+          {ROWS.map((row, i) => {
+            const v = row.format ? row.format(keyboard) : (keyboard[row.key] as string | null);
+            if (!v) return null;
+            return (
+              <tr key={row.label} className="border-b border-rule last:border-b-0">
+                <th className="w-32 border-r border-rule bg-rule/30 px-2 py-1 text-left font-normal tracking-widish text-mute">
+                  {row.label}
+                </th>
+                <td className="px-2 py-1 text-ink">{v}</td>
+                <td className="w-8 px-2 py-1 text-right tabular text-[9px] text-mute">
+                  {String(i + 1).padStart(2, "0")}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
