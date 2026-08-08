@@ -5,7 +5,5 @@ dist/
 *.log
 .DS_Store
 .env*.local
-data/keyboards.json
-data/vendors.json
 AKG X SamBoga Keyboard Tier List and Pricing (1).xlsx
 .superpowers/
