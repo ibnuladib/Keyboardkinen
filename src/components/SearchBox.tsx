@@ -33,8 +33,9 @@ export default function SearchBox({ keyboards, placeholder = "// search" }: Prop
                 className="flex items-baseline justify-between gap-2 px-2 py-1 font-mono text-[11px] text-ink hover:bg-rule"
               >
                 <span>{k.name}</span>
-                {k.price !== null && (
-                  <span className="tabular text-mute">৳{k.price.toLocaleString()}</span>
+                {/* TODO Task 9: drop price, use vendor price */}
+                {(k as any).price != null && (
+                  <span className="tabular text-mute">৳{(k as any).price.toLocaleString()}</span>
                 )}
               </Link>
             </li>

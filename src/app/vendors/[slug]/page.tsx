@@ -93,11 +93,13 @@ export default async function VendorPage({
               {keyboards.map((k) => (
                 <li key={k.slug} className="flex items-baseline justify-between gap-2 border-b border-rule px-2 py-1 last:border-b-0 hover:bg-rule/40">
                   <Link href={`/keyboards/${k.slug}`} className="text-ink hover:text-forest">
-                    <span className="mr-1.5 text-forest">[{k.tier ?? "—"}]</span>
+                    {/* TODO Task 9: drop tier prefix, use new shape */}
+                    <span className="mr-1.5 text-forest">[{(k as any).tier ?? "—"}]</span>
                     {k.name}
                   </Link>
                   <span className="tabular text-ink">
-                    {k.price !== null ? `৳${k.price.toLocaleString()}` : "—"}
+                    {/* TODO Task 9: drop price, use vendor price */}
+                    {(k as any).price != null ? `৳${(k as any).price.toLocaleString()}` : "—"}
                   </span>
                 </li>
               ))}

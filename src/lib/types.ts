@@ -1,6 +1,8 @@
 export type VendorRef = {
   name: string;
   url: string | null;
+  price: number | null;
+  scrapedAt: string | null;
 };
 
 export type Keyboard = {
@@ -21,13 +23,11 @@ export type Keyboard = {
   pollingHz: number | null;
   batteryMah: number | null;
   other: string | null;
-  tier: "S" | "A" | "B" | "C" | null;
-  mrp: number | null;
-  price: number | null;
-  priceChangePct: number | null;
   vendors: VendorRef[];
   comments: string | null;
   imageUrl: string | null;
+  lastVerified: string | null;
+  priceBand: "budget" | "mid" | "premium" | null;
 };
 
 export type Vendor = {

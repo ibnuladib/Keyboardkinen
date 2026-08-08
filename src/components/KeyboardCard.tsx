@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Keyboard } from "@/lib/types";
 
+// TODO Task 9: replace tier color with price-band color
 const tierColor = (tier: string | null) => {
   switch (tier) {
     case "S": return "bg-forest text-bg";
@@ -12,7 +13,12 @@ const tierColor = (tier: string | null) => {
 };
 
 export default function KeyboardCard({ keyboard }: { keyboard: Keyboard }) {
-  const { slug, name, imageUrl, price, mrp, tier, size, type, switchType } = keyboard;
+  const { slug, name, imageUrl, size, type, switchType } = keyboard;
+  // TODO Task 9: drop tier/mrp/price fields, read from new Keyboard shape
+  const k = keyboard as any;
+  const price = k.price ?? null;
+  const mrp = k.mrp ?? null;
+  const tier = k.tier ?? null;
   const discount =
     mrp !== null && price !== null && mrp > price
       ? Math.round(((mrp - price) / mrp) * 100)

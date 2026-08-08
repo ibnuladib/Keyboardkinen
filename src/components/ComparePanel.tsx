@@ -22,7 +22,8 @@ export default function ComparePanel({
   return (
     <div className="border border-rule bg-bg">
       <div className="flex items-baseline justify-between border-b border-rule px-2 py-1 font-mono text-[10px] tracking-widish text-mute">
-        <span><span className="text-forest">[{keyboard.tier ?? "—"}]</span> {keyboard.slug}</span>
+        {/* TODO Task 9: drop tier column, use new shape */}
+        <span><span className="text-forest">[{(keyboard as any).tier ?? "—"}]</span> {keyboard.slug}</span>
         <span>{keyboard.size ?? "—"} · {keyboard.type ?? "—"}</span>
       </div>
       <Link href={`/keyboards/${keyboard.slug}`} className="block">
@@ -39,9 +40,10 @@ export default function ComparePanel({
           <h2 className="font-sans text-[13px] font-bold leading-tight text-ink hover:text-forest">
             {keyboard.name}
           </h2>
-          {keyboard.price !== null && (
+          {/* TODO Task 9: drop price, use vendor prices */}
+          {(keyboard as any).price != null && (
             <div className="mt-0.5 tabular font-mono text-[13px] font-bold text-ink">
-              ৳{keyboard.price.toLocaleString()}
+              ৳{(keyboard as any).price.toLocaleString()}
             </div>
           )}
         </div>
@@ -57,7 +59,8 @@ export default function ComparePanel({
               ["mounting", keyboard.mounting],
               ["polling_hz", keyboard.pollingHz !== null ? `${keyboard.pollingHz}` : null],
               ["battery_mah", keyboard.batteryMah !== null ? `${keyboard.batteryMah.toLocaleString()}` : null],
-              ["tier", keyboard.tier],
+              // TODO Task 9: drop tier row
+              ["tier", (keyboard as any).tier],
             ] as const
           ).map(([label, val], i) => (
             <tr key={label} className="border-b border-rule last:border-b-0">

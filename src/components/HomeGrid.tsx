@@ -22,11 +22,12 @@ function HomeGridInner({ keyboards }: Props) {
 
   const filtered = useMemo(() => {
     const tier = parseList(params, "tier");
+    // TODO Task 9: replace tier filter with band filter (price band)
     const type = parseList(params, "type");
     const size = parseList(params, "size");
     const cs = parseList(params, "case");
     return keyboards.filter((k) => {
-      if (tier.length && !tier.includes(k.tier ?? "")) return false;
+      if (tier.length && !(k as any).tier || !tier.includes((k as any).tier ?? "")) return false;
       if (type.length && !type.includes(k.type ?? "")) return false;
       if (size.length && !size.includes(k.size ?? "")) return false;
       if (cs.length && !cs.includes(k.case ?? "")) return false;

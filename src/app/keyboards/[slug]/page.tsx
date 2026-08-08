@@ -13,15 +13,21 @@ export default async function KeyboardPage({
   const k = getKeyboardBySlug(slug);
   if (!k) return null;
 
+  // TODO Task 9: drop mrp/price references, use new priceBand + vendor prices
+  const kAny = k as any;
+  const mrp = kAny.mrp ?? null;
+  const price = kAny.price ?? null;
+  const tier = kAny.tier ?? null;
   const discount =
-    k.mrp !== null && k.price !== null && k.mrp > k.price
-      ? Math.round(((k.mrp - k.price) / k.mrp) * 100)
+    mrp !== null && price !== null && mrp > price
+      ? Math.round(((mrp - price) / mrp) * 100)
       : null;
 
-  const tierBg = k.tier === "S" ? "bg-forest"
-    : k.tier === "A" ? "bg-[#6b8a73]"
-    : k.tier === "B" ? "bg-[#a89464]"
-    : k.tier === "C" ? "bg-rule"
+  // TODO Task 9: replace tier badge with price-band pill
+  const tierBg = tier === "S" ? "bg-forest"
+    : tier === "A" ? "bg-[#6b8a73]"
+    : tier === "B" ? "bg-[#a89464]"
+    : tier === "C" ? "bg-rule"
     : "bg-rule";
 
   return (
@@ -34,8 +40,8 @@ export default async function KeyboardPage({
         {/* image */}
         <div className="border border-rule bg-bg">
           <div className="flex items-center justify-between border-b border-rule px-2 py-1">
-            <span className={`px-1.5 py-px font-mono text-[10px] font-bold tracking-widish ${tierBg} ${k.tier === "S" || k.tier === "A" ? "text-bg" : "text-ink"}`}>
-              tier::{k.tier ?? "—"}
+            <span className={`px-1.5 py-px font-mono text-[10px] font-bold tracking-widish ${tierBg} ${tier === "S" || tier === "A" ? "text-bg" : "text-ink"}`}>
+              tier::{tier ?? "—"}
             </span>
             <span className="font-mono text-[10px] tracking-widish text-mute">
               {[k.size, k.type].filter(Boolean).join(" · ") || "—"}
@@ -65,14 +71,14 @@ export default async function KeyboardPage({
             </h1>
 
             <div className="mt-2 flex items-baseline gap-3 border-y border-rule py-2.5">
-              {k.price !== null ? (
+              {price !== null ? (
                 <>
                   <span className="tabular font-mono text-[24px] font-bold text-ink">
-                    ৳{k.price.toLocaleString()}
+                    ৳{price.toLocaleString()}
                   </span>
-                  {k.mrp !== null && k.mrp > k.price && (
+                  {mrp !== null && mrp > price && (
                     <span className="tabular font-mono text-[11px] text-mute line-through">
-                      ৳{k.mrp.toLocaleString()}
+                      ৳{mrp.toLocaleString()}
                     </span>
                   )}
                   {discount !== null && (
