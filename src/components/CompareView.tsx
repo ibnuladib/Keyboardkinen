@@ -1,10 +1,12 @@
 "use client";
 
+import { Suspense, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useState, useEffect, Suspense } from "react";
 import { searchKeyboards } from "@/lib/search";
 import ComparePanel from "./ComparePanel";
 import type { Keyboard } from "@/lib/types";
+
+type Side = "a" | "b";
 
 export default function CompareView({ keyboards }: { keyboards: Keyboard[] }) {
   return (
@@ -17,30 +19,27 @@ export default function CompareView({ keyboards }: { keyboards: Keyboard[] }) {
 function CompareViewInner({ keyboards }: { keyboards: Keyboard[] }) {
   const router = useRouter();
   const params = useSearchParams();
-  const slugA = params.get("a");
-  const slugB = params.get("b");
-  const a = slugA ? keyboards.find((k) => k.slug === slugA) ?? null : null;
-  const b = slugB ? keyboards.find((k) => k.slug === slugB) ?? null : null;
+  const find = (slug: string | null) => (slug ? keyboards.find((k) => k.slug === slug) ?? null : null);
+  const sides: Record<Side, Keyboard | null> = {
+    a: find(params.get("a")),
+    b: find(params.get("b")),
+  };
+  const [queries, setQueries] = useState<Record<Side, string>>({ a: "", b: "" });
 
-  const [qA, setQA] = useState("");
-  const [qB, setQB] = useState("");
-
-  const pick = (side: "a" | "b", slug: string) => {
+  const pick = (side: Side, slug: string) => {
     const next = new URLSearchParams(params.toString());
     next.set(side, slug);
+    setQueries((q) => ({ ...q, [side]: "" }));
     router.push(`/compare?${next.toString()}`);
-    if (side === "a") setQA("");
-    else setQB("");
   };
 
   return (
     <>
       <div className="mb-6 grid gap-4 sm:grid-cols-2">
-        {(["a", "b"] as const).map((side) => {
-          const query = side === "a" ? qA : qB;
-          const setQ = side === "a" ? setQA : setQB;
+        {(Object.keys(sides) as Side[]).map((side) => {
+          const query = queries[side];
           const results = searchKeyboards(query, keyboards, 5);
-          const current = side === "a" ? a : b;
+          const current = sides[side];
           return (
             <div key={side}>
               <label className="mb-1 block text-xs uppercase tracking-wide text-muted">
@@ -49,7 +48,7 @@ function CompareViewInner({ keyboards }: { keyboards: Keyboard[] }) {
               <input
                 type="text"
                 value={query}
-                onChange={(e) => setQ(e.target.value)}
+                onChange={(e) => setQueries((q) => ({ ...q, [side]: e.target.value }))}
                 placeholder="Search…"
                 className="w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-ink"
               />
@@ -72,8 +71,8 @@ function CompareViewInner({ keyboards }: { keyboards: Keyboard[] }) {
         })}
       </div>
       <div className="grid gap-6 md:grid-cols-2">
-        <ComparePanel keyboard={a} other={b} />
-        <ComparePanel keyboard={b} other={a} />
+        <ComparePanel keyboard={sides.a} other={sides.b} />
+        <ComparePanel keyboard={sides.b} other={sides.a} />
       </div>
     </>
   );

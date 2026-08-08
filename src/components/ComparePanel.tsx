@@ -16,18 +16,10 @@ export default function ComparePanel({
     );
   }
 
-  const diffClass = (val: string | number | null | undefined, otherVal: string | number | null | undefined) => {
-    if (!other) return "";
-    const a = (val ?? "").toString();
-    const b = (otherVal ?? "").toString();
-    return a !== b ? "bg-yellow-50" : "";
-  };
-
   return (
     <div className="rounded-lg border border-line bg-white p-5">
       <Link href={`/keyboards/${keyboard.slug}`} className="block">
         {keyboard.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
           <img
             src={keyboard.imageUrl}
             alt={keyboard.name}
@@ -46,31 +38,31 @@ export default function ComparePanel({
 
       <table className="mt-4 w-full text-sm">
         <tbody>
-          <tr className={diffClass(keyboard.type, other?.type)}>
+          <tr className={(keyboard.type ?? '') !== (other?.type ?? '') ? "bg-yellow-50" : ""}>
             <th className="py-1 pr-3 text-left font-normal text-muted">Type</th>
             <td className="text-ink">{keyboard.type ?? "—"}</td>
           </tr>
-          <tr className={diffClass(keyboard.size, other?.size)}>
+          <tr className={(keyboard.size ?? '') !== (other?.size ?? '') ? "bg-yellow-50" : ""}>
             <th className="py-1 pr-3 text-left font-normal text-muted">Size</th>
             <td className="text-ink">{keyboard.size ?? "—"}</td>
           </tr>
-          <tr className={diffClass(keyboard.case, other?.case)}>
+          <tr className={(keyboard.case ?? '') !== (other?.case ?? '') ? "bg-yellow-50" : ""}>
             <th className="py-1 pr-3 text-left font-normal text-muted">Case</th>
             <td className="text-ink">{keyboard.case ?? "—"}</td>
           </tr>
-          <tr className={diffClass(keyboard.mounting, other?.mounting)}>
+          <tr className={(keyboard.mounting ?? '') !== (other?.mounting ?? '') ? "bg-yellow-50" : ""}>
             <th className="py-1 pr-3 text-left font-normal text-muted">Mounting</th>
             <td className="text-ink">{keyboard.mounting ?? "—"}</td>
           </tr>
-          <tr className={diffClass(keyboard.pollingHz, other?.pollingHz)}>
+          <tr className={keyboard.pollingHz !== (other?.pollingHz ?? null) ? "bg-yellow-50" : ""}>
             <th className="py-1 pr-3 text-left font-normal text-muted">Polling</th>
             <td className="text-ink">{keyboard.pollingHz !== null ? `${keyboard.pollingHz} Hz` : "—"}</td>
           </tr>
-          <tr className={diffClass(keyboard.batteryMah, other?.batteryMah)}>
+          <tr className={keyboard.batteryMah !== (other?.batteryMah ?? null) ? "bg-yellow-50" : ""}>
             <th className="py-1 pr-3 text-left font-normal text-muted">Battery</th>
             <td className="text-ink">{keyboard.batteryMah !== null ? `${keyboard.batteryMah.toLocaleString()} mAh` : "—"}</td>
           </tr>
-          <tr className={diffClass(keyboard.tier, other?.tier)}>
+          <tr className={(keyboard.tier ?? '') !== (other?.tier ?? '') ? "bg-yellow-50" : ""}>
             <th className="py-1 pr-3 text-left font-normal text-muted">Tier</th>
             <td className="text-ink">{keyboard.tier ?? "—"}</td>
           </tr>

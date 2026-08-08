@@ -1,6 +1,10 @@
 import { Fzf } from "fzf";
 import type { Keyboard } from "./types";
 
+export function parseList(p: URLSearchParams, key: string): string[] {
+  return (p.get(key) ?? "").split(",").filter(Boolean);
+}
+
 export function searchKeyboards(
   query: string,
   keyboards: Keyboard[],

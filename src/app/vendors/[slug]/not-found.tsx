@@ -1,12 +1,2 @@
-import Link from "next/link";
-
-export default function NotFound() {
-  return (
-    <main className="mx-auto max-w-5xl px-6 py-20 text-center">
-      <h1 className="text-2xl font-semibold text-ink">Vendor not found</h1>
-      <Link href="/" className="mt-4 inline-block text-muted hover:text-ink">
-        ← Back to all keyboards
-      </Link>
-    </main>
-  );
-}
+import NotFound from "@/components/NotFound";
+export default () => <NotFound subject="Vendor" />;

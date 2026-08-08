@@ -4,6 +4,7 @@ import { Suspense, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import KeyboardCard from "./KeyboardCard";
 import FilterChips from "./FilterChips";
+import { parseList } from "@/lib/search";
 import type { Keyboard } from "@/lib/types";
 
 type Props = { keyboards: Keyboard[] };
@@ -20,10 +21,10 @@ function HomeGridInner({ keyboards }: Props) {
   const params = useSearchParams();
 
   const filtered = useMemo(() => {
-    const tier = (params.get("tier") ?? "").split(",").filter(Boolean);
-    const type = (params.get("type") ?? "").split(",").filter(Boolean);
-    const size = (params.get("size") ?? "").split(",").filter(Boolean);
-    const cs = (params.get("case") ?? "").split(",").filter(Boolean);
+    const tier = parseList(params, "tier");
+    const type = parseList(params, "type");
+    const size = parseList(params, "size");
+    const cs = parseList(params, "case");
     return keyboards.filter((k) => {
       if (tier.length && !tier.includes(k.tier ?? "")) return false;
       if (type.length && !type.includes(k.type ?? "")) return false;

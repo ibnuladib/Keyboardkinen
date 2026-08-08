@@ -1,16 +1,19 @@
 import Link from "next/link";
 import type { Keyboard } from "@/lib/types";
 
-const TIER_COLORS: Record<string, string> = {
-  S: "bg-ink text-white",
-  A: "bg-ink/80 text-white",
-  B: "bg-ink/60 text-white",
-  C: "bg-ink/40 text-white",
-};
+const tierClass = (tier: string | null) =>
+  tier === "S"
+    ? "bg-ink text-white"
+    : tier === "A"
+      ? "bg-ink/80 text-white"
+      : tier === "B"
+        ? "bg-ink/60 text-white"
+        : tier === "C"
+          ? "bg-ink/40 text-white"
+          : "bg-line text-muted";
 
 export default function KeyboardCard({ keyboard }: { keyboard: Keyboard }) {
   const { slug, name, imageUrl, price, mrp, tier } = keyboard;
-  const tierClass = tier ? TIER_COLORS[tier] : "bg-line text-muted";
 
   return (
     <Link
@@ -19,7 +22,6 @@ export default function KeyboardCard({ keyboard }: { keyboard: Keyboard }) {
     >
       <div className="relative aspect-square w-full overflow-hidden rounded-md bg-line">
         {imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
           <img
             src={imageUrl}
             alt={name}
@@ -32,9 +34,7 @@ export default function KeyboardCard({ keyboard }: { keyboard: Keyboard }) {
           </div>
         )}
         {tier && (
-          <span
-            className={`absolute right-2 top-2 rounded px-1.5 py-0.5 text-xs font-medium ${tierClass}`}
-          >
+          <span className={`absolute right-2 top-2 rounded px-1.5 py-0.5 text-xs font-medium ${tierClass(tier)}`}>
             {tier}
           </span>
         )}
