@@ -17,18 +17,22 @@
     "pollingHz": 1000,
     "batteryMah": 8000,
     "other": "N/A",
+    "tier": "S",
+    "mrp": 5500,
+    "price": 4500,
+    "priceChangePct": -18.18,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": "MCHOSE G75 Pro Tri-mode Mechanical Keyboardboard/",
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/mchose-g75-pro-tri-mode-mechanical-keyboard",
+        "price": 5500,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": "Crazy Value Considering Current Sale Offer",
     "imageUrl": "https://techdiversitybd.com/wp-content/uploads/2024/10/9.png",
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "mid"
   },
   {
     "slug": "aula-f75",
@@ -48,12 +52,14 @@
     "pollingHz": 1000,
     "batteryMah": 4000,
     "other": "Knob",
+    "tier": "S",
+    "mrp": 5500,
+    "price": 4799,
+    "priceChangePct": -12.75,
     "vendors": [
       {
         "name": "Gadget Nova",
-        "url": "AULA F75 / F75PRO Wireless Mechanical Keyboard",
-        "price": null,
-        "scrapedAt": null
+        "url": "AULA F75 / F75PRO Wireless Mechanical Keyboard"
       }
     ],
     "comments": "True and Tested",
@@ -79,12 +85,14 @@
     "pollingHz": 1000,
     "batteryMah": 4000,
     "other": "Knob",
+    "tier": null,
+    "mrp": null,
+    "price": 3800,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Spark Technology",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -110,18 +118,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Knob",
+    "tier": null,
+    "mrp": null,
+    "price": 2600,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": "Ajazz AK820 75% Gasket-Mounted Wired Mechanical Keyboard - Tech Diversity",
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/ajazz-ak820-max-he-mechanical-keyboard",
+        "price": 6000,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "mid"
   },
   {
     "slug": "aula-nova75",
@@ -141,12 +153,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Display, Volume Scroll",
+    "tier": null,
+    "mrp": null,
+    "price": 7000,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Gadget Nova",
-        "url": "AULA Nova75 Tri-mode Mechanical Keyboard with TFT Display",
-        "price": null,
-        "scrapedAt": null
+        "url": "AULA Nova75 Tri-mode Mechanical Keyboard with TFT Display"
       }
     ],
     "comments": null,
@@ -172,18 +186,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Knob",
+    "tier": null,
+    "mrp": null,
+    "price": 4500,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": "Ajazz AK820 MAX Plus Tri-Mode Mechanical Keyboardchanical-keyboard/",
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/ajazz-ak820-max-plus-tri-mode-mechanical-keyboard",
+        "price": 6800,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "mid"
   },
   {
     "slug": "ajazz-ak820-max-plus-w-display",
@@ -203,18 +221,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Knob, Display",
+    "tier": null,
+    "mrp": null,
+    "price": 6500,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": "Mind-Blowing Ajazz AK820 MAX Plus Tri-Mode Mechanical Keyboard Ak820 Max Plus",
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/ajazz-ak820-max-plus-tri-mode-mechanical-keyboard",
+        "price": 6800,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "mid"
   },
   {
     "slug": "aula-s75-pro",
@@ -234,12 +256,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Knob, Display",
+    "tier": null,
+    "mrp": null,
+    "price": 5500,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Gadget Nova",
-        "url": "AULA S75Pro Tri-mode Mechanical Keyboard",
-        "price": null,
-        "scrapedAt": null
+        "url": "AULA S75Pro Tri-mode Mechanical Keyboard"
       }
     ],
     "comments": null,
@@ -265,12 +289,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Knob, Display",
+    "tier": null,
+    "mrp": null,
+    "price": 4500,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": "WEIKAV WK75 Tri-Mode Mechanical Keyboard - Tech Diversity Ltd",
-        "price": null,
-        "scrapedAt": null
+        "url": "WEIKAV WK75 Tri-Mode Mechanical Keyboard - Tech Diversity Ltd"
       }
     ],
     "comments": null,
@@ -296,18 +322,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Knob",
+    "tier": null,
+    "mrp": null,
+    "price": 5400,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": "Xinmeng S75 Tri-Mode Mechanical Keyboard - Tech Diversity Ltd",
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/xinmeng-s75-tri-mode-mechanical-keyboard",
+        "price": 6200,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "mid"
   },
   {
     "slug": "ajazz-ak650",
@@ -327,18 +357,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Knob, Display",
+    "tier": null,
+    "mrp": null,
+    "price": 2600,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": "Ajazz AK650 Wired Mechanical Keyboard",
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/ajazz-ak650-wired-mechanical-keyboard",
+        "price": 3300,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "budget"
   },
   {
     "slug": "xinmeng-k980",
@@ -358,12 +392,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": 2700,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Gadget Nova",
-        "url": "Xinmeng K980 Wired Mechanical Keyboard with Side Printed PBT Keycaps",
-        "price": null,
-        "scrapedAt": null
+        "url": "Xinmeng K980 Wired Mechanical Keyboard with Side Printed PBT Keycaps"
       }
     ],
     "comments": null,
@@ -389,18 +425,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Knob",
+    "tier": null,
+    "mrp": null,
+    "price": 6000,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": "LINGBAO K87 Pro Tri-Mode Mechanical Keyboard - Tech Diversity Ltd",
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/lingbao-k87-pro-tri-mode-mechanical-keyboard",
+        "price": 6000,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "mid"
   },
   {
     "slug": "lingbao-k98",
@@ -420,18 +460,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Knob",
+    "tier": null,
+    "mrp": null,
+    "price": 6200,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": "LINGBAO K98 Pro Tri-Mode Mechanical Keyboard - Tech Diversity Ltd",
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/lingbao-k98-pro-tri-mode-mechanical-keyboard",
+        "price": 6200,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "mid"
   },
   {
     "slug": "aula-f65",
@@ -451,12 +495,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Knob",
+    "tier": null,
+    "mrp": null,
+    "price": 4900,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Gadget Nova",
-        "url": "AULA F65 Wireless Tri-Mode Gasket Mechanical Keyboard",
-        "price": null,
-        "scrapedAt": null
+        "url": "AULA F65 Wireless Tri-Mode Gasket Mechanical Keyboard"
       }
     ],
     "comments": null,
@@ -482,18 +528,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Knob",
+    "tier": null,
+    "mrp": null,
+    "price": 4200,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": "Lingbao MK75 Tri-Mode Mechanical Keyboard",
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/lingbao-mk75-tri-mode-rgb-mechanical-keyboard",
+        "price": 4200,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "budget"
   },
   {
     "slug": "aula-au75",
@@ -513,12 +563,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Knob",
+    "tier": null,
+    "mrp": null,
+    "price": 4800,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Gadget Nova",
-        "url": "AULA AU75 Tri-Mode Wireless Mechanical Keyboard Price in Bangladesh",
-        "price": null,
-        "scrapedAt": null
+        "url": "AULA AU75 Tri-Mode Wireless Mechanical Keyboard Price in Bangladesh"
       }
     ],
     "comments": null,
@@ -544,12 +596,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Knob",
+    "tier": null,
+    "mrp": null,
+    "price": 6999,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Rootgear",
-        "url": "Leobog Hi75C Pro Tri Mode Hotswap Mechanical Keyboard - rootgear",
-        "price": null,
-        "scrapedAt": null
+        "url": "Leobog Hi75C Pro Tri Mode Hotswap Mechanical Keyboard - rootgear"
       }
     ],
     "comments": null,
@@ -575,12 +629,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Unaware",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -606,12 +662,14 @@
     "pollingHz": 8000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": 3500,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Cybertronics",
-        "url": "Monsgeek FUN60 Pro Magnetic Keyboard - Cybertronicsbd",
-        "price": null,
-        "scrapedAt": null
+        "url": "Monsgeek FUN60 Pro Magnetic Keyboard - Cybertronicsbd"
       }
     ],
     "comments": null,
@@ -637,18 +695,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": 6200,
+    "price": 4900,
+    "priceChangePct": -20.97,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/ajazz-ak650-wired-mechanical-keyboard",
+        "price": 3300,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "budget"
   },
   {
     "slug": "xinmeng-m75",
@@ -668,6 +730,10 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [],
     "comments": null,
     "imageUrl": null,
@@ -692,18 +758,22 @@
     "pollingHz": 8000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/xinmeng-s75-tri-mode-mechanical-keyboard",
+        "price": 6200,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "mid"
   },
   {
     "slug": "ajzz-ak870",
@@ -723,18 +793,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/ajazz-ak870-he-mechanical-keyboard",
+        "price": 6000,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "mid"
   },
   {
     "slug": "lingbao-k98-pro",
@@ -754,18 +828,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/lingbao-k98-pro-tri-mode-mechanical-keyboard",
+        "price": 6200,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "mid"
   },
   {
     "slug": "aula-f108-pro",
@@ -785,12 +863,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Gadget Nova",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -816,12 +896,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -847,12 +929,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Unaware",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -878,12 +962,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Unaware",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -909,18 +995,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/ajazz-ak35i-v4-wireless-tri-mode-rgb-mechanical-keyboard",
+        "price": 8000,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "mid"
   },
   {
     "slug": "ajazz-ak820-v2",
@@ -940,18 +1030,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/ajazz-ak820-v2-tri-mode-mechanical-keyboard-bangladesh",
+        "price": 7500,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "mid"
   },
   {
     "slug": "ajazz-ak980-wired",
@@ -971,18 +1065,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/ajazz-ak980-wired-keyboard",
+        "price": 3500,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "budget"
   },
   {
     "slug": "ajazz-ak980",
@@ -1002,18 +1100,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/ajazz-ak980-max-he-keyboard",
+        "price": 6000,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "mid"
   },
   {
     "slug": "akko-5098b",
@@ -1033,12 +1135,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": 10500,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Cybertronics",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -1064,12 +1168,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": 12500,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Cybertronics",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -1095,12 +1201,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": 15500,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Cybertronics",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -1126,12 +1234,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": 13500,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Cybertronics",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -1157,12 +1267,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": 6000,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity, Gadget Nova",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -1188,6 +1300,10 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": 3000,
+    "priceChangePct": null,
     "vendors": [],
     "comments": null,
     "imageUrl": null,
@@ -1212,12 +1328,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Gadget Nova",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -1243,12 +1361,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Vibe Gaming",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -1274,12 +1394,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": 7000,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Cybertronics",
-        "url": "https://cybertronicsbd.com/product/ganss-gs3108t-pro/",
-        "price": null,
-        "scrapedAt": null
+        "url": "https://cybertronicsbd.com/product/ganss-gs3108t-pro/"
       }
     ],
     "comments": null,
@@ -1305,12 +1427,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Vibe Gaming",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -1336,12 +1460,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Gadget Nova",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -1367,12 +1493,14 @@
     "pollingHz": 8000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": 4900,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Blisstronics",
-        "url": "https://theblisstronics.com/dareu-cool-60-8000hz/",
-        "price": null,
-        "scrapedAt": null
+        "url": "https://theblisstronics.com/dareu-cool-60-8000hz/"
       }
     ],
     "comments": null,
@@ -1398,12 +1526,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Gadget Nova",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -1429,18 +1559,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": "https://techdiversitybd.com/mchose-ut98-unbox-therapy-mechanical-keyboard",
+        "price": 8500,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "mid"
   },
   {
     "slug": "xinmeng-s87-pro",
@@ -1460,12 +1594,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Tech Diversity",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -1491,18 +1627,22 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "EZ Gadgets",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": "https://ggezgadgets.com/product/lofree-flow-lite100-affordable-low-profile-mechanical-keyboard",
+        "price": 13999,
+        "scrapedAt": "2026-08-09T18:06:12.714Z"
       }
     ],
     "comments": null,
     "imageUrl": null,
-    "lastVerified": null,
-    "priceBand": null
+    "lastVerified": "2026-08-09T18:06:12.714Z",
+    "priceBand": "premium"
   },
   {
     "slug": "nuphy-air-v3",
@@ -1522,12 +1662,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "EZ Gadgets",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -1553,6 +1695,10 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [],
     "comments": null,
     "imageUrl": null,
@@ -1577,12 +1723,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "N/A",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Cybertronics",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -1608,6 +1756,10 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Knob",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [],
     "comments": null,
     "imageUrl": null,
@@ -1632,6 +1784,10 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": "Knob",
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [],
     "comments": null,
     "imageUrl": null,
@@ -1656,6 +1812,10 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": null,
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [],
     "comments": null,
     "imageUrl": null,
@@ -1680,6 +1840,10 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": null,
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [],
     "comments": null,
     "imageUrl": null,
@@ -1704,6 +1868,10 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": null,
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [],
     "comments": null,
     "imageUrl": null,
@@ -1728,6 +1896,10 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": null,
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [],
     "comments": null,
     "imageUrl": null,
@@ -1752,12 +1924,14 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": null,
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [
       {
         "name": "Unaware",
-        "url": null,
-        "price": null,
-        "scrapedAt": null
+        "url": null
       }
     ],
     "comments": null,
@@ -1783,6 +1957,10 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": null,
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [],
     "comments": null,
     "imageUrl": null,
@@ -1807,6 +1985,10 @@
     "pollingHz": 1000,
     "batteryMah": null,
     "other": null,
+    "tier": null,
+    "mrp": null,
+    "price": null,
+    "priceChangePct": null,
     "vendors": [],
     "comments": null,
     "imageUrl": null,

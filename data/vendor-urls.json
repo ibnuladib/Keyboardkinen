@@ -1,12 +1,107 @@
 [
-  {"slug": "ez-gadgets", "name": "Ez Gadgets", "storefrontUrl": "https://ggezgadgets.com/product-category/peripherals/keyboard/", "source": "website", "notes": "E-commerce site with keyboards from ATK, VGN, LINGBAO, 8BitDo, EWEADN. Keyboards category landing page."},
-  {"slug": "blisstyle-electronics", "name": "Blisstyle - Electronics", "storefrontUrl": "https://theblisstronics.com", "source": "website", "notes": "Also known as 'The Blisstronics'. Major BD mechanical keyboard importer. Site has product pages with prices (e.g. VGN N75 Pro)."},
-  {"slug": "tech-diversity", "name": "Tech Diversity", "storefrontUrl": "https://techdiversitybd.com/keyboard/", "source": "website", "notes": "Verified — keyboards.json image URL points to techdiversitybd.com. Distributor of Ajazz, ATK, Mchose. Keyboards category page."},
-  {"slug": "gadget-nova-bd", "name": "Gadget Nova BD", "storefrontUrl": "https://gadgetnovabd.com/product-category/keyboards/", "source": "website", "notes": "E-commerce site with BDT prices. Hub for Aula, Xinmeng, Attackshark, EasySmx. Keyboards category page."},
-  {"slug": "cybertronics", "name": "Cybertronics", "storefrontUrl": "https://cybertronicsbd.com", "source": "website", "notes": "E-commerce site with 53 keyboards listed. Authorized distributor of ATK, VGN, VXE. Also has FB page facebook.com/cybertronicsbd."},
-  {"slug": "unaware", "name": "Unaware", "storefrontUrl": "https://unawarebd.com/shop/", "source": "website", "notes": "E-commerce shop at unawarebd.com. Known for keycaps, switches, and Weikav keyboards. Also has FB page facebook.com/UnawareBD."},
-  {"slug": "potato-tech", "name": "Potato Tech", "storefrontUrl": "https://potatotechbd.com", "source": "website", "notes": "E-commerce site with Weikav and Aula keyboards. Also has FB group facebook.com/groups/potato.tech."},
-  {"slug": "game-on", "name": "Game On", "storefrontUrl": "https://gameonbd.xyz", "source": "website", "notes": "E-commerce site at gameonbd.xyz with product pages and prices. Also has FB page facebook.com/gameon201. The YouTube sponsor pin mentions gameonshopbd.com too — primary URL is gameonbd.xyz based on search results."},
-  {"slug": "fancykeebs", "name": "FancyKeebs", "storefrontUrl": "https://fancykeebs.com", "source": "website", "notes": "E-commerce site. Focus on keycaps and switches but a real storefront. Also has FB page facebook.com/FancyKeebs."},
-  {"slug": "werepair-mouse-keyboard-repair-service", "name": "WeRepair - Mouse, Keyboard Repair Service", "storefrontUrl": "https://www.facebook.com/wespacerepair/", "source": "facebook", "notes": "Repair service, not a retailer. No e-commerce site found. Facebook page is the only online presence. May yield no product prices (repair shop, not a seller)."}
+  {
+    "slug": "ez-gadgets",
+    "name": "Ez Gadgets",
+    "storefrontUrl": "https://ggezgadgets.com/product-category/peripherals/keyboard/",
+    "source": "website",
+    "notes": "E-commerce site with keyboards from ATK, VGN, LINGBAO, 8BitDo, EWEADN. Keyboards category landing page. | Scraped 149 keyboards (149 with prices) on 2026-08-09 from ggezgadgets.com.",
+    "scrapedAt": "2026-08-09T17:54:33.600Z",
+    "productCatalog": {
+      "siteHost": "ggezgadgets.com",
+      "productCount": 149,
+      "productsWithPrice": 149,
+      "fetchedAt": "2026-08-09"
+    }
+  },
+  {
+    "slug": "blisstyle-electronics",
+    "name": "Blisstyle - Electronics",
+    "storefrontUrl": "https://theblisstronics.com/gaming-gear/mechanical-keyboard/",
+    "source": "website",
+    "notes": "Also known as 'The Blisstronics'. Major BD mechanical keyboard importer. Site has product pages with prices (e.g. VGN N75 Pro). | Scraped 191 keyboards (118 with prices) on 2026-08-09 from theblisstronics.com.",
+    "scrapedAt": "2026-08-09T17:54:33.601Z",
+    "productCatalog": {
+      "siteHost": "theblisstronics.com",
+      "productCount": 191,
+      "productsWithPrice": 118,
+      "fetchedAt": "2026-08-09"
+    }
+  },
+  {
+    "slug": "tech-diversity",
+    "name": "Tech Diversity",
+    "storefrontUrl": "https://techdiversitybd.com/keyboard/",
+    "source": "website",
+    "notes": "Verified — keyboards.json image URL points to techdiversitybd.com. Distributor of Ajazz, ATK, Mchose. Keyboards category page. | Scraped 144 keyboards (144 with prices) on 2026-08-09 from techdiversitybd.com.",
+    "scrapedAt": "2026-08-09T17:54:33.602Z",
+    "productCatalog": {
+      "siteHost": "techdiversitybd.com",
+      "productCount": 144,
+      "productsWithPrice": 144,
+      "fetchedAt": "2026-08-09"
+    }
+  },
+  {
+    "slug": "gadget-nova-bd",
+    "name": "Gadget Nova BD",
+    "storefrontUrl": "https://gadgetnovabd.com/product-category/keyboards/",
+    "source": "website",
+    "notes": "E-commerce site with BDT prices. Hub for Aula, Xinmeng, Attackshark, EasySmx. Keyboards category page."
+  },
+  {
+    "slug": "cybertronics",
+    "name": "Cybertronics",
+    "storefrontUrl": "https://cybertronicsbd.com",
+    "source": "website",
+    "notes": "E-commerce site with 53 keyboards listed. Authorized distributor of ATK, VGN, VXE. Also has FB page facebook.com/cybertronicsbd."
+  },
+  {
+    "slug": "unaware",
+    "name": "Unaware",
+    "storefrontUrl": "https://unawarebd.com/shop/",
+    "source": "website",
+    "notes": "E-commerce shop at unawarebd.com. Known for keycaps, switches, and Weikav keyboards. Also has FB page facebook.com/UnawareBD."
+  },
+  {
+    "slug": "potato-tech",
+    "name": "Potato Tech",
+    "storefrontUrl": "https://potatotechbd.com",
+    "source": "website",
+    "notes": "E-commerce site with Weikav and Aula keyboards. Also has FB group facebook.com/groups/potato.tech."
+  },
+  {
+    "slug": "game-on",
+    "name": "Game On",
+    "storefrontUrl": "https://gameonbd.xyz",
+    "source": "website",
+    "notes": "E-commerce site at gameonbd.xyz with product pages and prices. Also has FB page facebook.com/gameon201. The YouTube sponsor pin mentions gameonshopbd.com too — primary URL is gameonbd.xyz based on search results."
+  },
+  {
+    "slug": "fancykeebs",
+    "name": "FancyKeebs",
+    "storefrontUrl": "https://fancykeebs.com",
+    "source": "website",
+    "notes": "E-commerce site. Focus on keycaps and switches but a real storefront. Also has FB page facebook.com/FancyKeebs."
+  },
+  {
+    "slug": "werepair-mouse-keyboard-repair-service",
+    "name": "WeRepair - Mouse, Keyboard Repair Service",
+    "storefrontUrl": "https://www.facebook.com/wespacerepair/",
+    "source": "facebook",
+    "notes": "Repair service, not a retailer. No e-commerce site found. Facebook page is the only online presence. May yield no product prices (repair shop, not a seller)."
+  },
+  {
+    "slug": "vibe-gaming",
+    "name": "Vibe Gaming",
+    "storefrontUrl": "https://vibegaming.com.bd/product-category/keyboards/",
+    "source": "website",
+    "notes": "WAF 403 from vibegaming.com.bd — scraping not possible without browser. Use manual entry.",
+    "scrapedAt": null,
+    "productCatalog": {
+      "siteHost": "vibegaming.com.bd",
+      "productCount": 0,
+      "productsWithPrice": 0,
+      "fetchedAt": "2026-08-09"
+    }
+  }
 ]
