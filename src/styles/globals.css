@@ -9,17 +9,28 @@
     font-feature-settings: "tnum" 1, "calt" 0, "ss01" 1;
     color-scheme: light;
   }
-  .dark html, html.dark {
+  html.dark {
     color-scheme: dark;
   }
   body {
-    @apply bg-bg text-ink;
+    background-color: theme(colors.bg.DEFAULT);
+    color: theme(colors.ink.DEFAULT);
     font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
     font-size: 13px;
     line-height: 1.5;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .dark body {
+    background-color: theme(colors.bg.dark);
+    color: theme(colors.ink.dark);
   }
   ::selection {
-    @apply bg-forest text-bg;
+    background-color: theme(colors.forest.DEFAULT);
+    color: theme(colors.bg.DEFAULT);
+  }
+  .dark ::selection {
+    background-color: theme(colors.forest.dark);
+    color: theme(colors.bg.dark);
   }
 }
 
