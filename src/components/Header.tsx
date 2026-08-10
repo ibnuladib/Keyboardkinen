@@ -14,7 +14,7 @@ export default function Header({ keyboards, vendors }: Props) {
             kbd.bd
           </span>
           <span className="font-mono text-[10px] tracking-widish text-mute">
-            · AKG×SamBoga
+            · BD keyboards
           </span>
         </Link>
         <nav className="flex items-baseline gap-3.5 font-mono text-[11px] tracking-widish text-mute">

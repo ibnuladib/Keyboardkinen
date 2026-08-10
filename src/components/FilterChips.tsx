@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { parseList } from "@/lib/search";
 
 const CHIP_GROUPS: { name: string; param: string; options: string[] }[] = [
-  { name: "tier", param: "tier", options: ["S", "A", "B", "C"] },
+  { name: "band", param: "band", options: ["budget", "mid", "premium"] },
   { name: "type", param: "type", options: ["Mechanical", "HE"] },
   { name: "size", param: "size", options: ["60%", "65%", "75%", "TKL", "Full Size"] },
   { name: "case", param: "case", options: ["Plastic", "Aluminum"] },

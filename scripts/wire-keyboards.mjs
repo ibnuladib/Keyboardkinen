@@ -143,6 +143,7 @@ for (const k of keyboards) {
       v.price = hit.price;
       v.scrapedAt = scrapedAt;
       if (bestPrice === null || hit.price < bestPrice) bestPrice = hit.price;
+      if (!k.imageUrl && hit.image) k.imageUrl = hit.image;
       stats.matched++;
     } else {
       stats.skipped++;
@@ -152,6 +153,31 @@ for (const k of keyboards) {
     k.priceBand = priceBand(bestPrice);
     k.lastVerified = scrapedAt;
   }
+}
+
+// Second pass: fill in imageUrl for any keyboard still missing one,
+// using a fuzzy match across ALL scraped products (independent of vendor wiring).
+const allProducts = joined.flatMap((j) => j.products);
+for (const k of keyboards) {
+  if (k.imageUrl) continue;
+  // Reject obviously-bad seeds (Google thumbnail redirects, etc.).
+  if (typeof k.imageUrl === "string" && /gstatic\.com|googleusercontent/.test(k.imageUrl)) {
+    k.imageUrl = null;
+  }
+  if (k.imageUrl) continue;
+  const kt = tokensOf(k.name);
+  let best = null;
+  let bestScore = 0;
+  for (const p of allProducts) {
+    if (!p.image) continue;
+    const pt = tokensOf(p.name);
+    const j = jaccard(kt, pt);
+    const r = recall(kt, pt);
+    const score = j * 0.5 + r * 0.5;
+    if (score < 0.5) continue;
+    if (score > bestScore) { bestScore = score; best = p; }
+  }
+  if (best) k.imageUrl = best.image;
 }
 
 writeFileSync(KEYBOARDS_PATH, JSON.stringify(keyboards, null, 2));

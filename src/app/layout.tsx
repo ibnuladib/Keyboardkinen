@@ -5,9 +5,9 @@ import Header from "@/components/Header";
 import { getAllKeyboards, getAllVendors } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Keyboard BD — Akhlaq × SamBoga tier list",
+  title: "kbd.bd — Bangladesh mechanical keyboard index",
   description:
-    "Mechanical keyboards available in Bangladesh, tiered by Akhlaq and SamBoga. Compare boards, find vendors, pay in BDT.",
+    "Mechanical keyboards available in Bangladesh with live BDT prices from local vendors. Filter by price band, compare boards.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main>{children}</main>
         <footer className="mt-16 border-t border-rule py-4 font-mono text-[10px] tracking-widish text-mute">
           <div className="mx-auto flex max-w-[1100px] flex-wrap items-baseline justify-between gap-2 px-5">
-            <span>AKG × SamBoga // BD keyboard index</span>
+            <span>kbd.bd // BD keyboard index</span>
             <span className="tabular">[{keyboards.length} boards · {vendors.length} vendors]</span>
           </div>
         </footer>

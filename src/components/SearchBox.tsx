@@ -10,6 +10,16 @@ type Props = {
   placeholder?: string;
 };
 
+// Lowest current vendor price (scraped) for a keyboard.
+function lowestPrice(k: Keyboard): number | null {
+  let lo: number | null = null;
+  for (const v of k.vendors) {
+    if (typeof v.price !== "number") continue;
+    if (lo === null || v.price < lo) lo = v.price;
+  }
+  return lo;
+}
+
 export default function SearchBox({ keyboards, placeholder = "// search" }: Props) {
   const [q, setQ] = useState("");
   const results = searchKeyboards(q, keyboards);
@@ -26,20 +36,22 @@ export default function SearchBox({ keyboards, placeholder = "// search" }: Prop
       />
       {open && results.length > 0 && (
         <ul className="absolute left-0 right-0 top-full z-30 mt-1 max-h-72 overflow-auto border border-rule bg-bg">
-          {results.map((k) => (
-            <li key={k.slug}>
-              <Link
-                href={`/keyboards/${k.slug}`}
-                className="flex items-baseline justify-between gap-2 px-2 py-1 font-mono text-[11px] text-ink hover:bg-rule"
-              >
-                <span>{k.name}</span>
-                {/* TODO Task 9: drop price, use vendor price */}
-                {(k as any).price != null && (
-                  <span className="tabular text-mute">৳{(k as any).price.toLocaleString()}</span>
-                )}
-              </Link>
-            </li>
-          ))}
+          {results.map((k) => {
+            const p = lowestPrice(k);
+            return (
+              <li key={k.slug}>
+                <Link
+                  href={`/keyboards/${k.slug}`}
+                  className="flex items-baseline justify-between gap-2 px-2 py-1 font-mono text-[11px] text-ink hover:bg-rule"
+                >
+                  <span>{k.name}</span>
+                  {p !== null && (
+                    <span className="tabular text-mute">৳{p.toLocaleString()}</span>
+                  )}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

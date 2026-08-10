@@ -6,6 +6,35 @@ export function generateStaticParams() {
   return getAllKeyboards().map((k) => ({ slug: k.slug }));
 }
 
+const STALE_DAYS = 14;
+
+function ageDays(iso: string | null): number | null {
+  if (!iso) return null;
+  const ms = Date.now() - new Date(iso).getTime();
+  return Math.max(0, Math.floor(ms / 86_400_000));
+}
+
+function relativeAge(iso: string | null): string {
+  const d = ageDays(iso);
+  if (d === null) return "never";
+  if (d === 0) return "today";
+  if (d === 1) return "1 day ago";
+  return `${d} days ago`;
+}
+
+const bandPill = (band: string | null) => {
+  switch (band) {
+    case "budget":
+      return { cls: "bg-[#6b8a73] text-bg", label: "budget" };
+    case "mid":
+      return { cls: "bg-forest text-bg", label: "mid" };
+    case "premium":
+      return { cls: "bg-[#a85d3a] text-bg", label: "premium" };
+    default:
+      return { cls: "bg-rule text-mute", label: "—" };
+  }
+};
+
 export default async function KeyboardPage({
   params,
 }: { params: Promise<{ slug: string }> }) {
@@ -13,22 +42,17 @@ export default async function KeyboardPage({
   const k = getKeyboardBySlug(slug);
   if (!k) return null;
 
-  // TODO Task 9: drop mrp/price references, use new priceBand + vendor prices
-  const kAny = k as any;
-  const mrp = kAny.mrp ?? null;
-  const price = kAny.price ?? null;
-  const tier = kAny.tier ?? null;
-  const discount =
-    mrp !== null && price !== null && mrp > price
-      ? Math.round(((mrp - price) / mrp) * 100)
-      : null;
+  const band = bandPill(k.priceBand);
+  const lastVerified = k.lastVerified ?? null;
+  const age = ageDays(lastVerified);
+  const isStale = lastVerified === null || (age !== null && age > STALE_DAYS);
 
-  // TODO Task 9: replace tier badge with price-band pill
-  const tierBg = tier === "S" ? "bg-forest"
-    : tier === "A" ? "bg-[#6b8a73]"
-    : tier === "B" ? "bg-[#a89464]"
-    : tier === "C" ? "bg-rule"
-    : "bg-rule";
+  // Lowest current vendor price (scraped).
+  let lo: number | null = null;
+  for (const v of k.vendors) {
+    if (typeof v.price !== "number") continue;
+    if (lo === null || v.price < lo) lo = v.price;
+  }
 
   return (
     <div className="mx-auto max-w-[1100px] px-5 py-4">
@@ -40,8 +64,8 @@ export default async function KeyboardPage({
         {/* image */}
         <div className="border border-rule bg-bg">
           <div className="flex items-center justify-between border-b border-rule px-2 py-1">
-            <span className={`px-1.5 py-px font-mono text-[10px] font-bold tracking-widish ${tierBg} ${tier === "S" || tier === "A" ? "text-bg" : "text-ink"}`}>
-              tier::{tier ?? "—"}
+            <span className={`px-1.5 py-px font-mono text-[10px] font-bold tracking-widish ${band.cls}`}>
+              band::{band.label}
             </span>
             <span className="font-mono text-[10px] tracking-widish text-mute">
               {[k.size, k.type].filter(Boolean).join(" · ") || "—"}
@@ -60,9 +84,17 @@ export default async function KeyboardPage({
 
         {/* info */}
         <div className="border border-rule bg-bg">
-          <div className="border-b border-rule px-2 py-1">
+          <div className="flex items-center justify-between border-b border-rule px-2 py-1">
             <span className="font-mono text-[10px] tracking-widish text-mute">
               <span className="text-forest">[01]</span> {k.slug}
+            </span>
+            <span
+              title={lastVerified ?? "never verified"}
+              className={`font-mono text-[10px] tracking-widish ${
+                isStale ? "text-rust" : "text-mute"
+              }`}
+            >
+              {isStale && lastVerified !== null ? "stale · " : ""}verified::{relativeAge(lastVerified)}
             </span>
           </div>
           <div className="px-3 py-3">
@@ -71,25 +103,17 @@ export default async function KeyboardPage({
             </h1>
 
             <div className="mt-2 flex items-baseline gap-3 border-y border-rule py-2.5">
-              {price !== null ? (
-                <>
-                  <span className="tabular font-mono text-[24px] font-bold text-ink">
-                    ৳{price.toLocaleString()}
-                  </span>
-                  {mrp !== null && mrp > price && (
-                    <span className="tabular font-mono text-[11px] text-mute line-through">
-                      ৳{mrp.toLocaleString()}
-                    </span>
-                  )}
-                  {discount !== null && (
-                    <span className="bg-rust px-1.5 py-0.5 tabular font-mono text-[9px] font-bold tracking-widish text-bg">
-                      -{discount}%
-                    </span>
-                  )}
-                </>
+              {lo !== null ? (
+                <span className="tabular font-mono text-[24px] font-bold text-ink">
+                  ৳{lo.toLocaleString()}
+                </span>
               ) : (
                 <span className="font-mono text-[10px] tracking-widish text-mute">price_unavailable</span>
               )}
+              <span className="font-mono text-[10px] tracking-widish text-mute">
+                across {k.vendors.filter((v) => v.price !== null).length} vendor
+                {k.vendors.filter((v) => v.price !== null).length === 1 ? "" : "s"}
+              </span>
             </div>
 
             <div className="mt-2">
@@ -100,16 +124,25 @@ export default async function KeyboardPage({
                 {k.vendors.length === 0 && (
                   <p className="font-mono text-[11px] text-mute">no vendors</p>
                 )}
-                {k.vendors.map((v, i) =>
-                  v.url ? (
+                {k.vendors.map((v, i) => {
+                  // Only treat `url` as a real http(s) link; otherwise fall through to the dashed row.
+                  const href = typeof v.url === "string" && /^https?:\/\//.test(v.url) ? v.url : null;
+                  return href ? (
                     <a
                       key={i}
-                      href={v.url}
+                      href={href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group flex items-center justify-between border border-forest bg-forest px-2 py-1.5 font-mono text-[11px] text-bg transition hover:bg-ink hover:border-ink"
                     >
-                      <span>{v.name}</span>
+                      <span>
+                        {v.name}
+                        {typeof v.price === "number" && (
+                          <span className="ml-2 tabular opacity-80">
+                            ৳{v.price.toLocaleString()}
+                          </span>
+                        )}
+                      </span>
                       <span className="transition group-hover:translate-x-0.5">↗</span>
                     </a>
                   ) : (
@@ -120,8 +153,8 @@ export default async function KeyboardPage({
                       <span>{v.name}</span>
                       <span className="text-[9px] tracking-widish">no_link</span>
                     </div>
-                  )
-                )}
+                  );
+                })}
               </div>
             </div>
 

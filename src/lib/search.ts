@@ -14,8 +14,7 @@ export function searchKeyboards(
   if (!q) return [];
   const fzf = new Fzf(keyboards, {
     selector: (k: Keyboard) =>
-      // TODO Task 9: drop tier from search selector (no longer on Keyboard)
-      `${k.name} ${k.type} ${k.size ?? ""} ${(k as any).tier ?? ""} ${k.vendors
+      `${k.name} ${k.type} ${k.size ?? ""} ${k.priceBand ?? ""} ${k.vendors
         .map((v) => v.name)
         .join(" ")}`,
   });

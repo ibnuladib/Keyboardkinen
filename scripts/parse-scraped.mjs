@@ -1,10 +1,11 @@
-// Parse Firecrawl scraped markdown into a list of {name, url, price}.
+// Parse Firecrawl scraped markdown into a list of {name, url, price, image}.
 //
 // Heuristics:
 //  - Each product block begins with `### [TITLE](URL)` (a heading link).
 //  - The price lives in the next ~30 lines, formatted as `9,499৳` or `11,000.00৳`.
 //  - For ranges like `2,599৳ –3,299৳`, extract the lower.
 //  - If two prices appear (e.g. `~~9,500.00৳~~` then `8,000.00৳`), prefer the second (current sale).
+//  - The product's main image is the FIRST `![](image-url)` in the block.
 //
 // Usage:  node scripts/parse-scraped.mjs <domain> <md-file> [<md-file>...] > out.json
 //   domain ∈ {bliss,td,vibe,ez}
@@ -20,6 +21,8 @@ if (!domain || files.length === 0) {
 const PRODUCT_RE = /^###\s+\[([^\]]+)\]\((https?:\/\/[^)]+)\)/;
 // Match `9,499৳` (BDT-after) and `৳ 9,499.00` / `৳9,499` (BDT-before).
 const PRICE_RE = /(?:(\d{1,3}(?:,\d{3})*(?:\.\d+)?)\s*৳|৳\s?(\d{1,3}(?:,\d{3})*(?:\.\d+)?))/g;
+// First markdown image in the block (excluding inline icons / emoji).
+const IMAGE_RE = /!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/;
 
 function stripQuery(u) {
   try {
@@ -63,7 +66,7 @@ function parsePrice(block) {
   return matches[matches.length - 1];
 }
 
-const seen = new Map(); // url -> {name, url, price}
+const seen = new Map(); // url -> {name, url, price, image}
 
 for (const file of files) {
   const text = readFileSync(file, "utf8");
@@ -79,8 +82,10 @@ for (const file of files) {
     const end = k + 1 < anchors.length ? anchors[k + 1].idx : lines.length;
     const block = lines.slice(start, end).join("\n");
     const price = parsePrice(block);
+    const imgMatch = block.match(IMAGE_RE);
+    const image = imgMatch ? imgMatch[1] : null;
     const { name, url } = anchors[k];
-    seen.set(url, { name, url, price });
+    seen.set(url, { name, url, price, image });
   }
 }
 
