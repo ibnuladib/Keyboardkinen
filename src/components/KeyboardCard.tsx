@@ -13,9 +13,9 @@ function lowestPrice(k: Keyboard): number | null {
 
 const bandColor = (band: Keyboard["priceBand"]) => {
   switch (band) {
-    case "budget": return "bg-[#6b8a73] text-bg";
+    case "budget": return "bg-[#6b8a73] dark:bg-[#8aa591] text-bg";
     case "mid": return "bg-forest text-bg";
-    case "premium": return "bg-[#a85d3a] text-bg";
+    case "premium": return "bg-[#a85d3a] dark:bg-[#d6845e] text-bg";
     default: return "bg-rule text-mute";
   }
 };

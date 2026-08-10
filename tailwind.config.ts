@@ -1,17 +1,18 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: ["class", ".dark"],
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        bg: "#ece8e0",
-        ink: "#1a2620",
-        mute: "#6b6f63",
-        rule: "#d4cec1",
-        forest: "#4a6e54",
-        rust: "#a85d3a",
-        amber: "#b85436",
+        bg: { DEFAULT: "#ece8e0", dark: "#2a2620" },
+        ink: { DEFAULT: "#1a2620", dark: "#ece8e0" },
+        mute: { DEFAULT: "#6b6f63", dark: "#9a988e" },
+        rule: { DEFAULT: "#d4cec1", dark: "#4a453d" },
+        forest: { DEFAULT: "#4a6e54", dark: "#6b8a73" },
+        rust: { DEFAULT: "#a85d3a", dark: "#c87650" },
+        amber: { DEFAULT: "#b85436", dark: "#d97550" },
       },
       fontFamily: {
         slab: ['"Roboto Slab"', "ui-serif", "Georgia", "serif"],

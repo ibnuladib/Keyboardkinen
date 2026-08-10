@@ -45,9 +45,9 @@ export default function HomePage() {
             >
               <span
                 className={`inline-block h-2.5 w-2.5 ${
-                  b.k === "budget" ? "bg-[#6b8a73]"
+                  b.k === "budget" ? "bg-[#6b8a73] dark:bg-[#8aa591]"
                     : b.k === "mid" ? "bg-forest"
-                    : b.k === "premium" ? "bg-[#a85d3a]"
+                    : b.k === "premium" ? "bg-[#a85d3a] dark:bg-[#d6845e]"
                     : "bg-rule"
                 }`}
               />

@@ -9,16 +9,17 @@
     font-feature-settings: "tnum" 1, "calt" 0, "ss01" 1;
     color-scheme: light;
   }
+  .dark html, html.dark {
+    color-scheme: dark;
+  }
   body {
-    background-color: #ece8e0;
-    color: #1a2620;
+    @apply bg-bg text-ink;
     font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
     font-size: 13px;
     line-height: 1.5;
   }
   ::selection {
-    background: #4a6e54;
-    color: #ece8e0;
+    @apply bg-forest text-bg;
   }
 }
 
@@ -27,6 +28,6 @@
     font-variant-numeric: tabular-nums;
   }
   .top-rule {
-    border-top: 1px solid #4a6e54;
+    border-top: 1px solid theme(colors.forest);
   }
 }

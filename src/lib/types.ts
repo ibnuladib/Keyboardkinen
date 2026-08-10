@@ -28,6 +28,9 @@ export type Keyboard = {
   imageUrl: string | null;
   lastVerified: string | null;
   priceBand: "budget" | "mid" | "premium" | null;
+  tier: "S" | "A" | "B" | "C" | null;
+  mrp: number | null;
+  priceChangePct: number | null;
 };
 
 export type Vendor = {

@@ -10,11 +10,18 @@ export const metadata: Metadata = {
     "Mechanical keyboards available in Bangladesh with live BDT prices from local vendors. Filter by price band, compare boards.",
 };
 
+// ponytail: inline blocking script in <head> applies the persisted theme class
+// before first paint, so dark-mode users don't see a light-mode flash.
+const themeScript = `(function(){try{var t=localStorage.getItem('kbdbd-theme');if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   const keyboards = getAllKeyboards();
   const vendors = getAllVendors();
   return (
     <html lang="en">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-screen">
         <Header keyboards={keyboards} vendors={vendors} />
         <main>{children}</main>

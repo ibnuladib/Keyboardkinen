@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SearchBox from "./SearchBox";
+import ThemeToggle from "./ThemeToggle";
 import type { Keyboard, Vendor } from "@/lib/types";
 
 type Props = { keyboards: Keyboard[]; vendors: Vendor[] };
@@ -41,6 +42,7 @@ export default function Header({ keyboards, vendors }: Props) {
         <div className="flex-1 max-w-xs">
           <SearchBox keyboards={keyboards} />
         </div>
+        <ThemeToggle />
       </div>
     </header>
   );
